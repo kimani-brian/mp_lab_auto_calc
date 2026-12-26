@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="patient_laboratory_test_view_auto_calc" model="ir.ui.view">
+        <field name="name">patient.laboratory.test.form.auto.calc</field>
+        <field name="model">patient.laboratory.test</field>
+        <field name="inherit_id" ref="acs_laboratory.patient_laboratory_test_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='critearea_ids']/list/field[@name='result']" position="attributes">
+                <attribute name="readonly">mp_is_auto_calc</attribute>
+                <!-- a read-only value is not sent on save unless forced: the calculated results must be kept -->
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='critearea_ids']/list/field[@name='acs_python_code']" position="after">
+                <field name="mp_is_auto_calc" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
